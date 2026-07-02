@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment secrets (NEVER commit)
+.env
+.streamlit/secrets.toml
+
+# Data files (may contain sensitive business data)
+data/*.csv
+data/*.xlsx
+data/*.xls
+!data/sample_sales_data.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+!.streamlit/config.toml
+
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
