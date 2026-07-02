@@ -78,21 +78,23 @@ def render_sidebar(df: pd.DataFrame | None, col_map: dict) -> tuple[str, dict]:
         # Date range
         date_col = col_map.get("date")
         if date_col and date_col in df.columns:
-            dates = df[date_col].dropna()
-            if not dates.empty:
-                min_d = dates.min().date()
-                max_d = dates.max().date()
-                date_range = st.date_input(
-                    "Date Range",
-                    value=(min_d, max_d),
-                    min_value=min_d,
-                    max_value=max_d,
-                )
-                if isinstance(date_range, (list, tuple)) and len(date_range) == 2:
-                    filters["date_range"] = date_range
-                else:
-                    filters["date_range"] = (min_d, max_d)
-
+            try:
+                dates = pd.to_datetime(df[date_col], errors="coerce").dropna()
+                if not dates.empty:
+                    min_d = dates.min().date()
+                    max_d = dates.max().date()
+                    date_range = st.date_input(
+                        "Date Range",
+                        value=(min_d, max_d),
+                        min_value=min_d,
+                        max_value=max_d,
+                    )
+                    if isinstance(date_range, (list, tuple)) and len(date_range) == 2:
+                        filters["date_range"] = date_range
+                    else:
+                        filters["date_range"] = (min_d, max_d)
+            except Exception:
+                pass
         def _multiselect(label: str, col_name: str | None, key: str):
             if col_name and col_name in df.columns:
                 opts = sorted(df[col_name].dropna().unique().tolist())
