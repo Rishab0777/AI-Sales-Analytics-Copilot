@@ -198,10 +198,14 @@ def apply_filters(
     filtered = df.copy()
 
     if date_range and col_map.get("date") and col_map["date"] in filtered.columns:
-        start, end = date_range
-        mask = (filtered[col_map["date"]].dt.date >= start) & \
-               (filtered[col_map["date"]].dt.date <= end)
-        filtered = filtered[mask]
+        try:
+            filtered[col_map["date"]] = pd.to_datetime(filtered[col_map["date"]], errors="coerce")
+            start, end = date_range
+            mask = (filtered[col_map["date"]].dt.date >= start) & \
+                   (filtered[col_map["date"]].dt.date <= end)
+            filtered = filtered[mask]
+        except Exception:
+            pass
 
     if regions and col_map.get("region") and col_map["region"] in filtered.columns:
         filtered = filtered[filtered[col_map["region"]].isin(regions)]
